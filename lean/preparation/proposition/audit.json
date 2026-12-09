@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty column list gives two empty rows and zero cost. Gap-gap columns are excluded by the constructor set.",
+      "clause": "alignment-columns-rows-and-cost",
+      "conclusion": "The two projected lists are exactly the rows with gaps erased, and cost counts the columns whose entries differ.",
+      "definitions": "The three constructors cover symbol-symbol, symbol-gap, and gap-symbol columns. The two row recursions retain each present symbol in order. Equal symbols cost zero. Each mismatch or gap costs one.",
+      "dependencies": "The Lean encoding uses finite lists, constructor recursion, and decidable symbol equality. The row and cost clauses are in frozen Target.lean lines 10–29.",
+      "hypotheses": "The alphabet has decidable equality for the cost test. Both row projections use the same column list and alphabet.",
+      "nonvacuity": "The columns pairing a with a and then placing a gap above b project to [a] and [a,b] with cost one.",
+      "quantifiers": "For every alphabet, each finite column list is read in order as one alignment. The rows and cost are defined for every column list.",
+      "scope_and_credit": "Section 2, p. 2 of Chauve and Zhang’s fixed preprint defines the alignments and their costs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distance between the two empty words is zero. When one row is empty, the other must consist entirely of symbol-gap columns, with cost equal to its length.",
+      "clause": "minimum-alignment-cost",
+      "conclusion": "This definition returns the minimum alignment cost, which Section 2 identifies with the Levenshtein edit count.",
+      "definitions": "The cost set contains exactly the natural totals of column sequences whose top row reads u and whose bottom row reads v. The natural infimum of an inhabited set is its least element.",
+      "dependencies": "The infimum is on ℕ and uses its least-element property for nonempty sets. The mathematical identification with edit count is stated on p. 2.",
+      "hypotheses": "The row equalities require the complete input words, and decidable equality supplies the unit substitution test.",
+      "nonvacuity": "Placing every symbol of u in a top-only column followed by every symbol of v in a bottom-only column gives at least one attainable cost for every pair.",
+      "quantifiers": "The distance is defined for every ordered pair of finite words over the same alphabet. Every natural cost is eligible when an alignment realizes it.",
+      "scope_and_credit": "Chauve and Zhang state the edit operations and the alignment characterization in Section 2, p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Radius zero gives the singleton containing w. The empty word is admitted exactly when the radius is at least the length of w.",
+      "clause": "levenshtein-neighborhood",
+      "conclusion": "Membership is inclusive at distance d, with candidate and query in the order appearing in equation (2.1).",
+      "definitions": "Lists over α represent Σ*. The set comprehension tests the minimum cost of aligning the candidate x with w.",
+      "dependencies": "Equation (2.1) uses the verified alignment distance. Each excess symbol over the query length costs at least one, giving length at most w.length + d and finiteness over a finite alphabet.",
+      "hypotheses": "The radius is a natural number and includes zero. The ambient alphabet is finite at the point where cardinalities are compared.",
+      "nonvacuity": "Matching each symbol with itself gives distance zero, so w belongs at every natural radius.",
+      "quantifiers": "For every query word and natural radius, membership ranges over all finite words over its alphabet.",
+      "scope_and_credit": "The underlying ball is Chauve and Zhang’s equation (2.1), p. 2. The super-condensed filter is applied to this ball.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The entire word is excluded from the factor test by y ≠ x. If the empty word is in the ball, it eliminates every nonempty candidate and remains in SCN.",
+      "clause": "proper-contiguous-factor-filter",
+      "conclusion": "Excluding each ball member with a proper ball factor gives the set difference by Σ* N(w,d) Σ+ ∪ Σ+ N(w,d) in equation (2.3).",
+      "definitions": "The Lean infix relation means x = p ++ y ++ q. In this decomposition y differs from x exactly when at least one of p and q is nonempty, by additivity of length.",
+      "dependencies": "Lean’s List.IsInfix expresses a two-sided decomposition and uses list concatenation. Equation (2.3) supplies the union of the two ways to have a nonempty outer factor.",
+      "hypotheses": "The candidate must belong to N(w,d), and the exclusion tests a contiguous y with y ≠ x for membership in that same ball.",
+      "nonvacuity": "The finite ball contains w. Any shortest ball member has no proper factor in the ball, so the filter always keeps at least one word.",
+      "quantifiers": "For each candidate x in the ball, the filter tests every finite word y for being a proper contiguous factor of x.",
+      "scope_and_credit": "This is Chauve and Zhang’s super-condensed definition on p. 2. The separate condensed notion in equation (2.2) filters by proper prefixes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 both query words are empty. At d = 0 both super-condensed sets are singletons. At d ≥ n both are {ε}. The letter binder gives no comparison for an empty alphabet.",
+      "clause": "unary-minimality-comparison",
+      "conclusion": "The positive proposition places the unary super-condensed cardinality on the left of ≤. Its negation resolves the same question in the negative direction.",
+      "definitions": "List.replicate n a is the unary word aⁿ. Set.ncard computes ordinary set cardinality here because the finite alphabet has finitely many lists of lengths at most n + d.",
+      "dependencies": "The comparison uses the ball and proper-factor definitions from Section 2, along with list replication and Mathlib’s Set.ncard for finite sets.",
+      "hypotheses": "The comparison uses one alphabet, one length n for both words, and one radius d. Section 6 gives the equal-length context and Section 2 allows any nonnegative radius.",
+      "nonvacuity": "Over a binary alphabet, the two length-four words 0000 and 0011 at radius one yield genuine super-condensed cardinalities three and two.",
+      "quantifiers": "The universal binders range over each finite alphabet, all natural lengths and radii, every alphabet letter and every list over the alphabet of the specified length.",
+      "scope_and_credit": "Chauve and Zhang pose this part of the question in Section 6, p. 7 and give unary counts in Proposition 3.2. TrureTuring supplies the later formal refutation in resultSuperCondensed.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "043f6f62db6afc88dbcdeab28778594b72fe7104d5cef48f1793f6b1eefda238",
+  "repository": "lean4human/L4H-20261209-075606-F841-ChauveZhangSuperCondensedUnaryMinimality",
+  "reviewer_operation": "site-review-meCd6twsy2KOH-ybwXl1uy4p454qepUSh4QWhy-HUrA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the frozen manuscript and Lean file with the definitions in Section 2 and the full first research question of Section 6 in arXiv:2505.13796v2. The bilingual publication text uses the same finite alphabet, both equal-length words, all nonnegative radii, the inclusive distance threshold, and the proper contiguous factor condition. The cost set is inhabited and the balls are finite. The target preserves the unary-on-the-left comparison for the super-condensed clause. Equation (2.2) and the subsequent alignment-count and BLAST questions have distinct scopes. The preprint poses the comparison and proves unary cardinality formulas on the range of Proposition 3.2. TrureTuring provides the separately credited later refutation.",
+  "source_digest": "894db5370d3cafa331a0ad0853fdd01fa5f2e62a68900ba0e8a387ac7ffdb415",
+  "target_id": "proposition"
+}
