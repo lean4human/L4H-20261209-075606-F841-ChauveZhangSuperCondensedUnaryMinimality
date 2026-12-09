@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-075606-F841-ChauveZhangSuperCondensedUnaryMinimality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a word $w$ over a finite alphabet $\\Sigma$ and a radius $d\\ge 0$, let $N(w,d)=\\{x\\in\\Sigma^*:d_{\\mathrm{lev}}(x,w)\\le d\\}$. The super-condensed neighborhood $SCN(w,d)$ consists of the words $x\\in N(w,d)$ for which no proper contiguous factor $y$ of $x$ belongs to $N(w,d)$.\n\nFor every finite alphabet $\\Sigma$, all nonnegative integers $n,d$, every letter $a\\in\\Sigma$, and every word $w\\in\\Sigma^*$ of length $n$, is\n$$\n|SCN(a^n,d)|\\le |SCN(w,d)|,\n$$\nwhere $a^n$ is the word formed by repeating $a$ exactly $n$ times?",
+          "title": "Do unary words minimize super-condensed Levenshtein neighborhoods?",
+          "value": "The question asks whether the explicit unary cardinalities from Proposition 3.2 give lower bounds for super-condensed neighborhoods of all same-length words over the same alphabet."
+        },
+        "zh": {
+          "statement": "设 $w$ 是有限字母表 $\\Sigma$ 上的词，$d\\ge 0$ 是半径。令 $N(w,d)=\\{x\\in\\Sigma^*:d_{\\mathrm{lev}}(x,w)\\le d\\}$。超凝缩邻域 $SCN(w,d)$ 由 $N(w,d)$ 中没有真连续子词落在 $N(w,d)$ 内的词 $x$ 组成。\n\n对于任意有限字母表 $\\Sigma$、任意非负整数 $n,d$、任意字母 $a\\in\\Sigma$ 以及任意长度为 $n$ 的词 $w\\in\\Sigma^*$，是否有\n$$\n|SCN(a^n,d)|\\le |SCN(w,d)|,\n$$\n其中 $a^n$ 表示将 $a$ 恰好重复 $n$ 次所得的词？",
+          "title": "一元词的超凝缩 Levenshtein 邻域是否最小？",
+          "value": "本题检验命题 3.2 给出的一元词超凝缩邻域基数，能否为同一字母表上所有等长词的超凝缩邻域提供下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Cedric Chauve",
+          "Louxin Zhang"
+        ],
+        "locator": "Section 6, printed p. 7, first research question, the super-condensed part of “It is thus natural to ask if a similar property holds for condensed and super condensed neighborhoods, namely that unary words have the smallest condensed or super condensed neighborhoods.”",
+        "path": "README.md",
+        "prior_credit": "Chauve and Zhang posed the question and gave the unary cardinality formula in Proposition 3.2. Charalampopoulos, Pissis, Radoszewski, Walen, and Zuba proved unary minimality for whole neighborhoods. The cited TrureTuring declaration resultSuperCondensed gives a formal refutation of the super-condensed assertion.\n\nChauve 与 Zhang 提出本题，并在命题 3.2 给出一元词超凝缩邻域的基数公式。Charalampopoulos、Pissis、Radoszewski、Walen 与 Zuba 证明了一元词对完整邻域的最小性。所引 TrureTuring 声明 resultSuperCondensed 给出了超凝缩邻域命题的形式化否证。",
+        "revision": "a885046405d5233cbd23eae2f37207a8e7a04cde",
+        "sha256": "894db5370d3cafa331a0ad0853fdd01fa5f2e62a68900ba0e8a387ac7ffdb415"
+      },
+      "state": "preparing",
+      "target_digest": "1c54104d922bea2c382651ea7494bcfe7cd6f1a85bba4c54c9e17e0430bbd607"
+    }
+  }
 }
