@@ -24,6 +24,30 @@
           "value": "本题检验命题 3.2 给出的一元词超凝缩邻域基数，能否为同一字母表上所有等长词的超凝缩邻域提供下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty word is in Σ*. The comparison includes n = 0 and d = 0, and d ≥ n gives only the empty word in either super-condensed set. A singleton alphabet has equal comparison words and an empty alphabet supplies no unary letter.",
+        "correspondence": {
+          "conclusion": "The cardinality of the super-condensed neighborhood of a repeated letter is at most that of the comparison word at the same radius.",
+          "correspondence": "The alphabet, lengths, and distance tests are represented by a finite type, list length, and the same minimum attainable alignment cost. The infix relation with inequality expresses a decomposition with at least one nonempty outer word. The length bound d + n makes Set.ncard agree with ordinary finite cardinality.",
+          "definitions": "The alignment rows yield the input words after gaps are erased. The minimum cost gives dlev. Equation (2.1) is the closed ball, and equation (2.3) removes every member having a proper contiguous factor in that ball.",
+          "hypotheses": "Fix a finite alphabet, a length and a radius in ℕ, a letter from that alphabet, and a comparison word of that length. The length check places the unary and comparison words in the same class.",
+          "reviewer": "site-review-meCd6twsy2KOH-ybwXl1uy4p454qepUSh4QWhy-HUrA",
+          "scope": "The target covers the super-condensed comparison of Section 6. The condensed comparison uses proper prefixes and has its own target. Proposition 3.2 counts unary neighborhoods on its stated range. Sections 4 and 5 give upper bounds for condensed neighborhoods.",
+          "source_statement": "On the size of the neighborhoods of a word, arXiv:2505.13796v2, Section 6, p. 7, first research question, super-condensed part. The definitions are in Section 2, pp. 1–2, with equations (2.1) and (2.3) on p. 2."
+        },
+        "dependencies": "The source correspondence uses the words and alignments of Section 2 and its equations (2.1) and (2.3). The Lean definitions use lists, the natural infimum, and Mathlib’s finite set cardinality. The proof candidate imports the pinned TrureTuring module.",
+        "domains": "The alphabet is a finite type with decidable equality, words are lists over it, and lengths, radii, costs and cardinalities are natural numbers.",
+        "evidence": {
+          "audit_sha256": "c76d6108eea1aa0fa6abd822304a2f80b3c73c3cf373d4885cb1be1307651aa8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "043f6f62db6afc88dbcdeab28778594b72fe7104d5cef48f1793f6b1eefda238"
+        },
+        "nonvacuity": "Alignment costs are attained and each ball contains its query. The binary equal-length comparison at n = 4 and d = 1 is admissible and has unequal super-condensed cardinalities.",
+        "preparer": "site-publication-a885046405d5233cbd23eae2f37207a8e7a04cde",
+        "reviewer": "site-review-meCd6twsy2KOH-ybwXl1uy4p454qepUSh4QWhy-HUrA",
+        "source_sha256": "894db5370d3cafa331a0ad0853fdd01fa5f2e62a68900ba0e8a387ac7ffdb415",
+        "target_digest": "1c54104d922bea2c382651ea7494bcfe7cd6f1a85bba4c54c9e17e0430bbd607"
+      },
       "source": {
         "authors": [
           "Cedric Chauve",
@@ -35,7 +59,7 @@
         "revision": "a885046405d5233cbd23eae2f37207a8e7a04cde",
         "sha256": "894db5370d3cafa331a0ad0853fdd01fa5f2e62a68900ba0e8a387ac7ffdb415"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1c54104d922bea2c382651ea7494bcfe7cd6f1a85bba4c54c9e17e0430bbd607"
     }
   }
