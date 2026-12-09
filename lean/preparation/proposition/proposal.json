@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "counting one for each unequal-symbol or symbol-gap column",
+      "id": "alignment-columns-rows-and-cost",
+      "lean_fragment": "inductive ChauveZhangSCN.Column (α : Type)\n  | both (x y : α)\n  | top (x : α)\n  | bottom (y : α)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The distance $d_{\\mathrm{lev}}$ is the minimum number of single-symbol insertions, deletions and substitutions. Equivalently it is the minimum alignment cost, counting one for each unequal-symbol or symbol-gap column.",
+      "id": "minimum-alignment-cost",
+      "lean_fragment": "noncomputable def ChauveZhangSCN.dlev {α : Type} [DecidableEq α] (u v : List α) : ℕ :=\n  sInf {c | ∃ alignment : List (Column α),\n    topRow alignment = u ∧ bottomRow alignment = v ∧ cost alignment = c}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a word $w$ over a finite alphabet $\\Sigma$ and a radius $d\\ge 0$, let $N(w,d)=\\{x\\in\\Sigma^*:d_{\\mathrm{lev}}(x,w)\\le d\\}$.",
+      "id": "levenshtein-neighborhood",
+      "lean_fragment": "def ChauveZhangSCN.neighborhood {α : Type} [DecidableEq α]\n    (w : List α) (d : ℕ) : Set (List α) :=\n  {x | dlev x w ≤ d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The super-condensed neighborhood $SCN(w,d)$ consists of the words $x\\in N(w,d)$ for which no proper contiguous factor $y$ of $x$ belongs to $N(w,d)$.",
+      "id": "proper-contiguous-factor-filter",
+      "lean_fragment": "def ChauveZhangSCN.superCondensed {α : Type} [DecidableEq α]\n    (w : List α) (d : ℕ) : Set (List α) :=\n  {x ∈ neighborhood w d | ∀ y, y <:+: x → y ≠ x → y ∉ neighborhood w d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite alphabet $\\Sigma$, all nonnegative integers $n,d$, every letter $a\\in\\Sigma$, and every word $w\\in\\Sigma^*$ of length $n$, is\n$$\n|SCN(a^n,d)|\\le |SCN(w,d)|,\n$$\nwhere $a^n$ is the word formed by repeating $a$ exactly $n$ times?",
+      "id": "unary-minimality-comparison",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (α : Type) [Fintype α] [DecidableEq α] (n d : ℕ) (a : α) (w : List α),\n    w.length = n →\n      (ChauveZhangSCN.superCondensed (List.replicate n a) d).ncard ≤\n        (ChauveZhangSCN.superCondensed w d).ncard",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a885046405d5233cbd23eae2f37207a8e7a04cde",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the universal lower bound with the paper’s minimum alignment cost, closed distance ball, and proper contiguous factor filter. A checked refutation would resolve the question by exhibiting a smaller neighborhood.",
+      "credit": "Cedric Chauve and Louxin Zhang pose the question in arXiv:2505.13796v2, Section 6, p. 7, and give the unary formulas in Proposition 3.2, p. 4. Their reference [6] establishes unary minimality for full Levenshtein neighborhoods. The later TrureTuring resultSuperCondensed gives a formal refutation for super-condensed neighborhoods.",
+      "motivation": "The question asks whether the unary cardinalities from Proposition 3.2 are lower bounds for the super-condensed neighborhoods of all same-length words over the same finite alphabet.",
+      "statement": "For a word $w$ over a finite alphabet $\\Sigma$ and a radius $d\\ge 0$, let $N(w,d)=\\{x\\in\\Sigma^*:d_{\\mathrm{lev}}(x,w)\\le d\\}$. The super-condensed neighborhood $SCN(w,d)$ consists of the words $x\\in N(w,d)$ for which no proper contiguous factor $y$ of $x$ belongs to $N(w,d)$.\n\nFor every finite alphabet $\\Sigma$, all nonnegative integers $n,d$, every letter $a\\in\\Sigma$, and every word $w\\in\\Sigma^*$ of length $n$, is\n$$\n|SCN(a^n,d)|\\le |SCN(w,d)|,\n$$\nwhere $a^n$ is the word formed by repeating $a$ exactly $n$ times?",
+      "title": "Do unary words minimize super-condensed Levenshtein neighborhoods?"
+    },
+    "zh": {
+      "contribution": "Lean 命题用最小对齐代价、含边界的距离邻域及真连续子词筛选写出全称下界。一个具有更小超凝缩邻域的等长词即可否证这一断言。",
+      "credit": "Cedric Chauve 与 Louxin Zhang 在 arXiv:2505.13796v2 第 6 节第 7 页提出问题，并在第 4 页命题 3.2 给出一元词的基数公式。参考文献 [6] 给出完整 Levenshtein 邻域的一元词最小性。TrureTuring 后续的 resultSuperCondensed 声明给出超凝缩邻域情形的形式化否证。",
+      "motivation": "原题询问命题 3.2 给出的一元词超凝缩邻域基数，能否作为同一有限字母表上所有等长词的超凝缩邻域基数下界。",
+      "statement": "设 $w$ 是有限字母表 $\\Sigma$ 上的词，$d\\ge 0$ 是半径。令 $N(w,d)=\\{x\\in\\Sigma^*:d_{\\mathrm{lev}}(x,w)\\le d\\}$。超凝缩邻域 $SCN(w,d)$ 由 $N(w,d)$ 中没有真连续子词落在 $N(w,d)$ 内的词 $x$ 组成。\n\n对于任意有限字母表 $\\Sigma$、任意非负整数 $n,d$、任意字母 $a\\in\\Sigma$ 以及任意长度为 $n$ 的词 $w\\in\\Sigma^*$，是否有\n$$\n|SCN(a^n,d)|\\le |SCN(w,d)|,\n$$\n其中 $a^n$ 表示将 $a$ 恰好重复 $n$ 次所得的词？",
+      "title": "一元词的超凝缩 Levenshtein 邻域是否最小？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-075606-F841-ChauveZhangSuperCondensedUnaryMinimality",
+  "review_scope": {
+    "boundary_cases": "The empty word is in Σ*. The comparison includes n = 0 and d = 0, and d ≥ n gives only the empty word in either super-condensed set. A singleton alphabet has equal comparison words and an empty alphabet supplies no unary letter.",
+    "correspondence": {
+      "conclusion": "The cardinality of the super-condensed neighborhood of a repeated letter is at most that of the comparison word at the same radius.",
+      "correspondence": "The alphabet, lengths, and distance tests are represented by a finite type, list length, and the same minimum attainable alignment cost. The infix relation with inequality expresses a decomposition with at least one nonempty outer word. The length bound d + n makes Set.ncard agree with ordinary finite cardinality.",
+      "definitions": "The alignment rows yield the input words after gaps are erased. The minimum cost gives dlev. Equation (2.1) is the closed ball, and equation (2.3) removes every member having a proper contiguous factor in that ball.",
+      "hypotheses": "Fix a finite alphabet, a length and a radius in ℕ, a letter from that alphabet, and a comparison word of that length. The length check places the unary and comparison words in the same class.",
+      "reviewer": "site-review-meCd6twsy2KOH-ybwXl1uy4p454qepUSh4QWhy-HUrA",
+      "scope": "The target covers the super-condensed comparison of Section 6. The condensed comparison uses proper prefixes and has its own target. Proposition 3.2 counts unary neighborhoods on its stated range. Sections 4 and 5 give upper bounds for condensed neighborhoods.",
+      "source_statement": "On the size of the neighborhoods of a word, arXiv:2505.13796v2, Section 6, p. 7, first research question, super-condensed part. The definitions are in Section 2, pp. 1–2, with equations (2.1) and (2.3) on p. 2."
+    },
+    "dependencies": "The source correspondence uses the words and alignments of Section 2 and its equations (2.1) and (2.3). The Lean definitions use lists, the natural infimum, and Mathlib’s finite set cardinality. The proof candidate imports the pinned TrureTuring module.",
+    "domains": "The alphabet is a finite type with decidable equality, words are lists over it, and lengths, radii, costs and cardinalities are natural numbers.",
+    "nonvacuity": "Alignment costs are attained and each ball contains its query. The binary equal-length comparison at n = 4 and d = 1 is admissible and has unequal super-condensed cardinalities.",
+    "preparer": "site-publication-a885046405d5233cbd23eae2f37207a8e7a04cde",
+    "reviewer": "site-review-meCd6twsy2KOH-ybwXl1uy4p454qepUSh4QWhy-HUrA",
+    "source_sha256": "894db5370d3cafa331a0ad0853fdd01fa5f2e62a68900ba0e8a387ac7ffdb415",
+    "target_digest": "1c54104d922bea2c382651ea7494bcfe7cd6f1a85bba4c54c9e17e0430bbd607"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Cedric Chauve",
+      "Louxin Zhang"
+    ],
+    "locator": "Section 6, printed p. 7, first research question, the super-condensed part of “It is thus natural to ask if a similar property holds for condensed and super condensed neighborhoods, namely that unary words have the smallest condensed or super condensed neighborhoods.”",
+    "path": "README.md",
+    "prior_credit": "Chauve and Zhang posed the question and gave the unary cardinality formula in Proposition 3.2. Charalampopoulos, Pissis, Radoszewski, Walen, and Zuba proved unary minimality for whole neighborhoods. The cited TrureTuring declaration resultSuperCondensed gives a formal refutation of the super-condensed assertion.\n\nChauve 与 Zhang 提出本题，并在命题 3.2 给出一元词超凝缩邻域的基数公式。Charalampopoulos、Pissis、Radoszewski、Walen 与 Zuba 证明了一元词对完整邻域的最小性。所引 TrureTuring 声明 resultSuperCondensed 给出了超凝缩邻域命题的形式化否证。",
+    "revision": "a885046405d5233cbd23eae2f37207a8e7a04cde",
+    "sha256": "894db5370d3cafa331a0ad0853fdd01fa5f2e62a68900ba0e8a387ac7ffdb415"
+  },
+  "source_digest": "894db5370d3cafa331a0ad0853fdd01fa5f2e62a68900ba0e8a387ac7ffdb415",
+  "sources": {
+    "README.md": {
+      "sha256": "894db5370d3cafa331a0ad0853fdd01fa5f2e62a68900ba0e8a387ac7ffdb415"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Set.Card\nimport Mathlib.Order.Lattice.Nat\n\n/-- An alignment column contains two symbols or one symbol and one gap. -/\ninductive ChauveZhangSCN.Column (α : Type)\n  | both (x y : α)\n  | top (x : α)\n  | bottom (y : α)\n\n/-- The top row after removing gaps. -/\ndef ChauveZhangSCN.topRow {α : Type} : List (Column α) → List α\n  | [] => []\n  | .both x _ :: columns => x :: topRow columns\n  | .top x :: columns => x :: topRow columns\n  | .bottom _ :: columns => topRow columns\n\n/-- The bottom row after removing gaps. -/\ndef ChauveZhangSCN.bottomRow {α : Type} : List (Column α) → List α\n  | [] => []\n  | .both _ y :: columns => y :: bottomRow columns\n  | .top _ :: columns => bottomRow columns\n  | .bottom y :: columns => y :: bottomRow columns\n\n/-- A mismatch or a gap contributes one unit to the alignment cost. -/\ndef ChauveZhangSCN.cost {α : Type} [DecidableEq α] : List (Column α) → ℕ\n  | [] => 0\n  | .both x y :: columns => (if x = y then 0 else 1) + cost columns\n  | .top _ :: columns => 1 + cost columns\n  | .bottom _ :: columns => 1 + cost columns\n\n/-- Levenshtein distance in the minimum-alignment-cost form of Section 2. -/\nnoncomputable def ChauveZhangSCN.dlev {α : Type} [DecidableEq α] (u v : List α) : ℕ :=\n  sInf {c | ∃ alignment : List (Column α),\n    topRow alignment = u ∧ bottomRow alignment = v ∧ cost alignment = c}\n\n/-- The Levenshtein neighborhood in equation (2.1). -/\ndef ChauveZhangSCN.neighborhood {α : Type} [DecidableEq α]\n    (w : List α) (d : ℕ) : Set (List α) :=\n  {x | dlev x w ≤ d}\n\n/-- Equation (2.3), retaining the words with no proper contiguous factor in the neighborhood. -/\ndef ChauveZhangSCN.superCondensed {α : Type} [DecidableEq α]\n    (w : List α) (d : ℕ) : Set (List α) :=\n  {x ∈ neighborhood w d | ∀ y, y <:+: x → y ≠ x → y ∉ neighborhood w d}\n\n/-- The super-condensed half of the unary minimality question in Section 6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (α : Type) [Fintype α] [DecidableEq α] (n d : ℕ) (a : α) (w : List α),\n    w.length = n →\n      (ChauveZhangSCN.superCondensed (List.replicate n a) d).ncard ≤\n        (ChauveZhangSCN.superCondensed w d).ncard\n",
+    "state": "preparing",
+    "target_digest": "1c54104d922bea2c382651ea7494bcfe7cd6f1a85bba4c54c9e17e0430bbd607"
+  },
+  "target_id": "proposition"
+}
